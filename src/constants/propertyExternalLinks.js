@@ -29,7 +29,7 @@ export const HEADER_SCROLL_MARGIN = { xs: '88px', md: '96px' };
 
 export const HEADER_NAV_ITEMS = [
 	{ label: 'How It Works', href: '#how-it-works', sectionId: 'how-it-works' },
-	{ label: 'Impact', href: '#impact', sectionId: 'impact' },
+	{ label: 'Results', href: '#impact', sectionId: 'impact' },
 	{ label: 'Events', href: '#events', sectionId: 'events' },
 	{ label: 'Initiatives', href: '#initiatives', sectionId: 'initiatives' },
 	{ label: 'BioGreen360', href: '#biogreen360', sectionId: 'biogreen360' },

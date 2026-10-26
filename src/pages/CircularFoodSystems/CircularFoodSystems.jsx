@@ -61,25 +61,6 @@ import {
 	sectionContainerSx,
 } from '../../theme/tokens';
 
-const SENTENCE_LINK_SX = {
-	color: BODY_TEXT,
-	textDecoration: 'underline',
-	textDecorationColor: 'rgba(156, 122, 60, 0.4)',
-	textUnderlineOffset: '3px',
-	textDecorationThickness: '1px',
-	cursor: 'pointer',
-	transition: 'color 180ms ease, text-decoration-color 180ms ease',
-	'&:hover': {
-		color: CORAL_LINK,
-		textDecorationColor: 'rgba(156, 122, 60, 0.7)',
-	},
-	'&:focus-visible': {
-		outline: `2px solid ${CORAL_LINK}`,
-		outlineOffset: '2px',
-		borderRadius: '0px',
-	},
-};
-
 // TODO: Replace temporary BioGreen360 organization ID with The
 // Ritz-Carlton, Pentagon City organization ID before publication.
 const ORG_STATS_API_URL =
@@ -273,19 +254,19 @@ const buildImpactMetrics = (poundsFed) => {
 				daysOperating != null
 					? `${formatCountWithSeparators(daysOperating)} days`
 					: MISSING_METRIC_VALUE,
-			note: 'since May 31, 2021',
+			note: 'Since May 31, 2021',
 			Icon: CalendarTodayIcon,
 		},
 		{
-			eyebrow: 'Food Waste Diverted',
+			eyebrow: 'Food Waste Processed',
 			value: poundsFed != null ? formatShortTonsDisplay(poundsFed) : MISSING_METRIC_VALUE,
-			note: 'measured from material processed through the on-site system',
+			note: 'Measured through the hotel’s on-site BioGreen360 system',
 			Icon: DinnerDiningIcon,
 		},
 		{
-			eyebrow: 'Estimated Soil Coverage',
+			eyebrow: 'Estimated Compost Coverage',
 			value: poundsFed != null ? formatEstimatedAcresDisplay(poundsFed) : MISSING_METRIC_VALUE,
-			note: 'estimated at a quarter-inch application depth',
+			note: 'Estimated using the methodology noted below',
 			Icon: GrassIcon,
 		},
 	];
@@ -502,15 +483,15 @@ const CircularFoodSystems = () => {
 
 	const partnershipCapabilities = [
 		{
-			label: 'On-site processing and live measurement',
+			label: 'On-site food-waste processing and measurement',
 			Icon: AssessmentOutlinedIcon,
 		},
 		{
-			label: 'BioGreen360 partner since May 2021',
+			label: 'Collaborating with BioGreen360 since May 2021',
 			Icon: CalendarTodayIcon,
 		},
 		{
-			label: 'Finished with a local composting partner',
+			label: 'Processed material transferred to a local composting partner',
 			Icon: RecyclingIcon,
 		},
 	];
@@ -521,7 +502,7 @@ const CircularFoodSystems = () => {
 		{
 			title: 'Capture',
 			description:
-				'Food waste is separated across participating culinary, banquet, and hospitality operations.',
+				'Food waste is separated across participating culinary and banquet operations.',
 			icon: (
 				<Box
 					component='img'
@@ -541,7 +522,8 @@ const CircularFoodSystems = () => {
 		},
 		{
 			title: 'Process',
-			description: 'Collected material is processed on site through The Ritz-Carlton, Pentagon City’s BioGreen360 system.',
+			description:
+				'Collected food waste is processed on site through the hotel’s BioGreen360 system.',
 			icon: (
 				<Box
 					component='img'
@@ -561,7 +543,8 @@ const CircularFoodSystems = () => {
 		},
 		{
 			title: 'Measure',
-			description: 'Each contribution is recorded, creating a clear and cumulative view of diversion.',
+			description:
+				'Processed material is recorded to provide a cumulative view of food-waste diversion through the program.',
 			icon: (
 				<Box
 					component='img'
@@ -580,9 +563,9 @@ const CircularFoodSystems = () => {
 			),
 		},
 		{
-			title: 'Return',
+			title: 'Compost',
 			description:
-				'Diverted material is finished with a local composting partner, and measured results are shared back with hotel leaders, guests, and event partners, closing the loop between daily operations and the impact they help create.',
+				'Processed material is transferred to a local composting partner for further processing and beneficial reuse.',
 			icon: (
 				<Box
 					component='img'
@@ -716,14 +699,13 @@ const CircularFoodSystems = () => {
 							fontWeight: 500,
 							letterSpacing: '-0.02em',
 							lineHeight: 1.12,
-							textTransform: 'uppercase',
 							color: DARK_SLATE,
 							maxWidth: 920,
 							mx: 'auto',
 							mb: { xs: 2.25, md: 3 },
 							textWrap: 'balance',
 						}}>
-						WHERE LUXURY MEETS LASTING IMPACT
+						Thoughtful Practices, Measurable Progress
 					</Typography>
 					<Typography
 						sx={{
@@ -735,9 +717,9 @@ const CircularFoodSystems = () => {
 							mx: 'auto',
 							mb: 0,
 						}}>
-						Since May 2021, The Ritz-Carlton, Pentagon City has led the nation in transforming food waste
-						into measurable impact — on-site, every day, and reported live. It is the same commitment to
-						excellence that shapes every stay, extended into how we care for the world around it.
+						Since 2021, The Ritz-Carlton, Pentagon City has operated an on-site food-waste processing
+						program through BioGreen360. Food waste collected through participating hotel operations is
+						processed on property, measured and tracked through ongoing reporting.
 					</Typography>
 					<Box
 						sx={{
@@ -757,83 +739,16 @@ const CircularFoodSystems = () => {
 								columnGap: 1,
 								rowGap: 0.75,
 							}}>
-							<Box component='span'>FIRST IN THE NATION</Box>
-							<Box component='span' aria-hidden='true' sx={{ display: { xs: 'none', sm: 'inline' } }}>
-								•
-							</Box>
 							<Box component='span'>ON-SITE FOOD-WASTE PROCESSING</Box>
 							<Box component='span' aria-hidden='true' sx={{ display: { xs: 'none', sm: 'inline' } }}>
 								•
 							</Box>
-							{/* TODO(FLAG): Micro-label copy pending RCPC approval — former "SOIL RETURNED TO PERRY LANE". */}
-							<Box component='span'>LIVE BIOGREEN360 REPORTING</Box>
-						</Typography>
-					</Box>
-				</Box>
-
-				<Box
-					sx={{
-						maxWidth: 900,
-						mx: 'auto',
-						mt: { xs: 3, md: 4 },
-						mb: 0,
-					}}>
-					<Box
-						component='ul'
-						sx={{
-							listStyle: 'disc',
-							maxWidth: 820,
-							mx: 'auto',
-							mb: 0,
-							pl: 3,
-							fontSize: { xs: '16px', md: '18px' },
-							lineHeight: 1.75,
-							color: BODY_TEXT,
-							textAlign: 'left',
-							listStylePosition: 'outside',
-						}}>
-						<Box component='li' sx={{ mb: 1 }}>
-							Food waste from hotel operations is diverted through The Ritz-Carlton, Pentagon City’s on-site{' '}
-							<Box
-								component='a'
-								href='#biogreen360'
-								onClick={(event) => {
-									event.preventDefault();
-									scrollToSection('biogreen360');
-								}}
-								sx={SENTENCE_LINK_SX}>
-								BioGreen360
-							</Box>{' '}
-							system.
-						</Box>
-						<Box component='li' sx={{ mb: 1 }}>
-							Progress is shared through{' '}
-							<Box
-								component='a'
-								href='#impact'
-								onClick={(event) => {
-									event.preventDefault();
-									scrollToSection('impact');
-								}}
-								sx={SENTENCE_LINK_SX}>
-								live reporting
+							<Box component='span'>MEASURED DIVERSION</Box>
+							<Box component='span' aria-hidden='true' sx={{ display: { xs: 'none', sm: 'inline' } }}>
+								•
 							</Box>
-							, giving leaders and guests a clear view of diversion results.
-						</Box>
-						<Box component='li'>
-							Ask the hotel’s{' '}
-							<Box
-								component='a'
-								href='#events'
-								onClick={(event) => {
-									event.preventDefault();
-									scrollToSection('events');
-								}}
-								sx={SENTENCE_LINK_SX}>
-								events team
-							</Box>{' '}
-							about food-waste tracking for your gathering.
-						</Box>
+							<Box component='span'>ONGOING REPORTING</Box>
+						</Typography>
 					</Box>
 				</Box>
 			</Box>
@@ -850,7 +765,7 @@ const CircularFoodSystems = () => {
 					scrollMarginTop: HEADER_SCROLL_MARGIN,
 				}}>
 				<Typography className='micro-label' sx={{ textAlign: 'center', mb: 1.5 }}>
-					FROM CAPTURE TO IMPACT
+					FROM COLLECTION TO REPORTING
 				</Typography>
 				<Typography
 					id='how-it-works-heading'
@@ -863,7 +778,7 @@ const CircularFoodSystems = () => {
 						color: DARK_SLATE,
 						mb: { xs: 1.75, md: 2.25 },
 					}}>
-					How Food Waste Comes Full Circle
+					How Food Waste Moves Through Our Program
 				</Typography>
 				<Typography
 					sx={{
@@ -875,8 +790,8 @@ const CircularFoodSystems = () => {
 						mx: 'auto',
 						mb: { xs: 4, md: 5.5 },
 					}}>
-					The Ritz-Carlton, Pentagon City’s program follows a measurable path from daily hotel operations
-					through on-site processing and live reporting.
+					Food waste from participating hotel operations follows a defined process from collection and
+					on-site processing to measurement and off-site composting.
 				</Typography>
 
 				<Box
@@ -1018,7 +933,7 @@ const CircularFoodSystems = () => {
 							fontWeight: 500,
 							color: DARK_SLATE,
 						}}>
-						Impact, Made Visible
+						Program Results
 					</Typography>
 					<Typography className='micro-label'>{`Last Updated: ${lastUpdatedDisplay}`}</Typography>
 				</Box>
@@ -1030,8 +945,8 @@ const CircularFoodSystems = () => {
 						mb: 2,
 						maxWidth: 880,
 					}}>
-					Live reporting turns The Ritz-Carlton, Pentagon City’s daily food-waste diversion into a clear, cumulative record of
-					progress.
+					The figures below reflect cumulative results recorded through the hotel’s BioGreen360 food-waste
+					program.
 				</Typography>
 				<Box
 					sx={{
@@ -1141,9 +1056,6 @@ const CircularFoodSystems = () => {
 						mb: 1,
 					}}>
 					<Box sx={{ minWidth: 0 }}>
-						<Typography className='micro-label' sx={{ mb: 1.25 }}>
-							IMPACT EQUIVALENCIES
-						</Typography>
 						<Typography
 							id='live-reporting-heading'
 							component='h2'
@@ -1153,7 +1065,7 @@ const CircularFoodSystems = () => {
 								fontWeight: 500,
 								color: DARK_SLATE,
 							}}>
-							Putting the Numbers in Perspective
+							Illustrative Equivalencies
 						</Typography>
 					</Box>
 				</Box>
@@ -1281,6 +1193,50 @@ const CircularFoodSystems = () => {
 					}}>
 					{equivalencyDisclaimer}
 				</Typography>
+
+				<Box sx={{ mt: { xs: 4, md: 5 }, maxWidth: 760 }}>
+					<Typography className='micro-label' sx={{ mb: 1.25 }}>
+						Understanding the Data
+					</Typography>
+					<Typography
+						component='h3'
+						sx={{
+							fontFamily: FONT_HEADING,
+							fontSize: { xs: '22px', md: '26px' },
+							fontWeight: 500,
+							color: DARK_SLATE,
+							letterSpacing: '-0.012em',
+							mb: 1.25,
+						}}>
+						How Results Are Calculated
+					</Typography>
+					<Typography
+						sx={{
+							fontSize: '15px',
+							color: BODY_TEXT,
+							lineHeight: 1.75,
+							mb: 2,
+						}}>
+						Program figures reflect material processed through the hotel’s BioGreen360 system. Estimated
+						equivalencies are calculated using defined conversion factors and are provided for illustrative
+						purposes.
+					</Typography>
+					<Box
+						component='a'
+						href='#methodology'
+						onClick={(event) => {
+							event.preventDefault();
+							scrollToSection('methodology');
+						}}
+						className='lux-link lux-link--internal'
+						sx={{
+							fontSize: '13px',
+							letterSpacing: '0.06em',
+							textTransform: 'uppercase',
+						}}>
+						View Methodology
+					</Box>
+				</Box>
 
 				<Box sx={{ textAlign: 'center', mt: { xs: 3, md: 3.5 } }}>
 					<Typography className='micro-label' sx={{ mb: 0.5 }}>
@@ -1507,9 +1463,6 @@ const CircularFoodSystems = () => {
 						mb: { xs: 3, md: 4 },
 					}}>
 					<Box>
-						<Typography className='micro-label' sx={{ mb: 1.5 }}>
-							ZERO FOOD WASTE EVENTS
-						</Typography>
 						<Typography
 							id='events-heading'
 							component='h2'
@@ -1520,7 +1473,7 @@ const CircularFoodSystems = () => {
 								color: DARK_SLATE,
 								mb: 1.75,
 							}}>
-							Celebrate Beautifully. Measure What Matters.
+							Food-Waste Tracking for Meetings & Events
 						</Typography>
 						<Typography
 							sx={{
@@ -1531,10 +1484,10 @@ const CircularFoodSystems = () => {
 								mb: 1.25,
 								maxWidth: 560,
 							}}>
-							Every meeting, gala, and wedding at The Ritz-Carlton, Pentagon City can be hosted as a Zero
-							Food Waste Event — a fully tracked program that diverts food waste generated during your
-							gathering through our on-site BioGreen360 system, with results measured from first course to
-							last.
+							Every meeting, gala and wedding at The Ritz-Carlton, Pentagon City is supported by the
+							hotel’s food-waste processing and measurement program. Culinary and banquet food waste
+							generated during each gathering is processed through the on-site BioGreen360 system and
+							included in the hotel’s ongoing reporting.
 						</Typography>
 						<Typography
 							sx={{
@@ -1545,10 +1498,8 @@ const CircularFoodSystems = () => {
 								mb: 2.5,
 								maxWidth: 560,
 							}}>
-							It’s a meaningful way to bring purpose to your next gathering, backed by data you can share —
-							with corporate stakeholders, wedding guests, or your own sustainability reporting.
-							Coordination happens in advance with the hotel’s events team so menus, service plans, and
-							reporting scope can be aligned to your gathering.
+							Our Events team can also provide a post-event summary of the recorded results, offering
+							planners a clear view of food waste processed during their gathering.
 						</Typography>
 						<Box
 							sx={{
@@ -1619,8 +1570,9 @@ const CircularFoodSystems = () => {
 							mx: 'auto',
 							mb: 2,
 						}}>
-						Every event at The Ritz-Carlton, Pentagon City can be planned as a Zero Food Waste Event. Speak
-						with our events team to bring measurable impact to your next gathering.
+						Every gathering at The Ritz-Carlton, Pentagon City contributes to the hotel’s ongoing food-waste
+						measurement program. Connect with our Events team to learn more about reporting available for
+						your event.
 					</Typography>
 					<Button
 						component='a'
@@ -1889,35 +1841,8 @@ const CircularFoodSystems = () => {
 									color: DARK_SLATE,
 									m: 0,
 								}}>
-								A Fully Circular Partnership with
+								A Thoughtful Collaboration with BioGreen360
 							</Typography>
-							<Box
-								component='a'
-								href={BIOGREEN360_URL}
-								target='_blank'
-								rel='noopener noreferrer'
-								aria-label='BioGreen360 — visit website'
-								sx={{
-									display: 'inline-flex',
-									lineHeight: 0,
-									borderRadius: '0px',
-									flexShrink: 0,
-									'&:focus-visible': {
-										outline: `2px solid ${CORAL_LINK}`,
-										outlineOffset: '3px',
-									},
-								}}>
-								<Box
-									component='img'
-									src={poweredByBioGreen}
-									alt='BioGreen360'
-									sx={{
-										height: { xs: 36, md: 48 },
-										width: 'auto',
-										display: 'block',
-									}}
-								/>
-							</Box>
 						</Box>
 						<Typography
 							sx={{
@@ -1927,9 +1852,9 @@ const CircularFoodSystems = () => {
 								maxWidth: 680,
 								mb: { xs: 3, md: 3.5 },
 							}}>
-							The partnership between The Ritz-Carlton, Pentagon City and BioGreen360 connects on-site
-							food-waste processing with live measurement, giving hotel leaders, guests, and event planners a
-							clear view of the impact created each day.
+							The collaboration between The Ritz-Carlton, Pentagon City and BioGreen360 supports on-site
+							food-waste processing and measurement, providing hotel leaders, guests and event planners
+							with a clear view of recorded program results.
 						</Typography>
 
 						<Typography
@@ -1942,7 +1867,7 @@ const CircularFoodSystems = () => {
 								letterSpacing: '-0.012em',
 								mb: 1.25,
 							}}>
-							Built Into the Rhythm of the Hotel
+							Integrated Into Daily Operations
 						</Typography>
 						<Typography
 							sx={{
@@ -1952,8 +1877,8 @@ const CircularFoodSystems = () => {
 								maxWidth: 680,
 								mb: { xs: 2.5, md: 3 },
 							}}>
-							The program works alongside the property’s culinary and banquet teams, helping divert food
-							waste while giving hotel leaders, guests, and event planners a clearer view of the results.
+							The program is incorporated into the property’s culinary and banquet operations, helping
+							measure and process food waste generated throughout the hotel.
 						</Typography>
 
 						<Box
@@ -2049,11 +1974,116 @@ const CircularFoodSystems = () => {
 							</Typography>
 							<Typography sx={{ fontSize: '14px', color: BODY_TEXT, lineHeight: 1.7 }}>
 								When the program launched on May 31, 2021, The Ritz-Carlton, Pentagon City became the
-								first hotel in the United States to adopt BioGreen360’s fully circular food-waste
+								first hotel in the United States to adopt BioGreen360’s on-site food-waste processing
 								platform.
 							</Typography>
 						</Box>
 					</Box>
+				</Box>
+			</Box>
+
+			{/* Methodology */}
+			<Box
+				id='methodology'
+				component='section'
+				aria-labelledby='methodology-heading'
+				sx={{
+					...sectionBandColorSx(SURFACE_WHITE),
+					scrollMarginTop: HEADER_SCROLL_MARGIN,
+				}}>
+				<Box sx={sectionContainerSx}>
+					<Typography
+						id='methodology-heading'
+						component='h2'
+						sx={{
+							fontFamily: FONT_HEADING,
+							fontSize: { xs: '28px', md: '34px' },
+							fontWeight: 500,
+							mb: 1.5,
+							color: DARK_SLATE,
+						}}>
+						Methodology and Reporting
+					</Typography>
+					<Typography
+						sx={{
+							fontSize: '15px',
+							color: BODY_TEXT,
+							lineHeight: 1.8,
+							maxWidth: 1040,
+							mb: 1.25,
+						}}>
+						Program figures reflect material processed through the hotel’s BioGreen360 system. Estimated
+						equivalencies are calculated using defined conversion factors and are provided for illustrative
+						purposes.
+					</Typography>
+					<Typography
+						sx={{
+							fontSize: '15px',
+							color: BODY_TEXT,
+							lineHeight: 1.8,
+							maxWidth: 1040,
+							mb: 2,
+						}}>
+						Where possible, values reflect property-level activity. Equivalencies are illustrative and
+						provided for context, not audited carbon claims.
+					</Typography>
+
+					<Typography
+						component='h3'
+						sx={{
+							fontFamily: FONT_HEADING,
+							fontSize: '24px',
+							fontWeight: 500,
+							letterSpacing: '-0.012em',
+							mb: 1,
+							color: DARK_SLATE,
+						}}>
+						How to Read These Metrics
+					</Typography>
+					<Box component='ul' sx={{ m: 0, pl: 2.25, color: BODY_TEXT, mb: 2 }}>
+						<Box component='li' sx={{ fontSize: '14px', lineHeight: 1.8 }}>
+							Food-waste totals are based on material processed through the on-site BioGreen360 system.
+						</Box>
+						<Box component='li' sx={{ fontSize: '14px', lineHeight: 1.8 }}>
+							Compost coverage is estimated using defined conversion factors.
+						</Box>
+						<Box component='li' sx={{ fontSize: '14px', lineHeight: 1.8 }}>
+							Equivalencies are illustrative and use standardized reference factors.
+						</Box>
+					</Box>
+
+					<Box sx={{ mb: 2.5 }}>
+						<Typography sx={{ fontSize: '12px', color: MUTED_TEXT, mb: 0.5 }}>
+							Sustainability reporting powered by BioGreen360
+						</Typography>
+						<Box
+							component='a'
+							href={BIOGREEN360_URL}
+							target='_blank'
+							rel='noopener noreferrer'
+							aria-label='BioGreen360 — visit website'
+							sx={{
+								display: 'inline-flex',
+								lineHeight: 0,
+								borderRadius: '0px',
+								'&:focus-visible': {
+									outline: `2px solid ${CORAL_LINK}`,
+									outlineOffset: '3px',
+								},
+							}}>
+							<Box
+								component='img'
+								src={poweredByBioGreen}
+								alt='BioGreen360'
+								sx={{ height: 28 }}
+							/>
+						</Box>
+					</Box>
+
+					<Typography sx={{ fontSize: '12px', color: MUTED_TEXT, maxWidth: 1040 }}>
+						Reported sustainability metrics are estimates based on measured inputs and standardized
+						conversion factors; actual impacts may vary.
+					</Typography>
 				</Box>
 			</Box>
 
